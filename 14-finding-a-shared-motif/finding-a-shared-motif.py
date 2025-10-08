@@ -2,12 +2,15 @@ from Bio.SeqIO.FastaIO import SimpleFastaParser
 
 FILEPATH = "rosalind_lcsm.txt"
 
+
 def read_data(filepath=FILEPATH):
     with open(filepath) as handle:
         return [seq for _, seq in SimpleFastaParser(handle)]
 
+
 def all_substrings_of_length(s, length):
-    return {s[i:i+length] for i in range(len(s) - length + 1)}
+    return {s[i : i + length] for i in range(len(s) - length + 1)}
+
 
 def longest_common_substring(seqs):
     # Binary search boundaries
@@ -35,9 +38,11 @@ def longest_common_substring(seqs):
 
     return result
 
+
 def main():
     seqs = read_data()
     print(longest_common_substring(seqs))
+
 
 if __name__ == "__main__":
     main()

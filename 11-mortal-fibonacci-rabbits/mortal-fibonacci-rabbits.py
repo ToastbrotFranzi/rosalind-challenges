@@ -12,6 +12,6 @@ def mortal_fibonacci_rabbits(n, m):
     return sum(ages)
 
 
-n = 92 # months
-m = 16 # months that rabbits live
+n = 92  # months
+m = 16  # months that rabbits live
 print(mortal_fibonacci_rabbits(n, m))
