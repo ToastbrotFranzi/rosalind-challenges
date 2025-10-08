@@ -3,10 +3,12 @@ from pathlib import Path
 FILEPATH = Path("rosalind_revc.txt")
 NUCLEOTIDES = ["A", "G", "C", "T"]
 
+
 def read_sequence():
     with open(FILEPATH, "r") as file:
         file_content = file.read()
     return file_content
+
 
 def validate_sequence(dna_seq: str) -> bool:
     dna_seq_upper = dna_seq.upper()
@@ -14,6 +16,7 @@ def validate_sequence(dna_seq: str) -> bool:
         if nuc not in NUCLEOTIDES:
             return False
     return True
+
 
 def reverse_complement(sequence: str):
     len_seq = len(sequence)
@@ -27,9 +30,10 @@ def reverse_complement(sequence: str):
 
 def main():
     sequence = read_sequence().strip()
-    #sequence = "AAAACCCGGT"
+    # sequence = "AAAACCCGGT"
     if validate_sequence(sequence):
         print(reverse_complement(sequence))
+
 
 if __name__ == "__main__":
     main()

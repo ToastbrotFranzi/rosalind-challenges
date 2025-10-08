@@ -6,10 +6,12 @@ from collections import Counter
 FILEPATH = Path("rosalind_dna.txt")
 NUCLEOTIDES = ["A", "G", "C", "T"]
 
+
 def read_sequence():
     with open(FILEPATH, "r") as file:
         file_content = file.read()
     return file_content
+
 
 def validate_sequence(dna_seq: str) -> bool:
     dna_seq_upper = dna_seq.upper()
@@ -18,8 +20,10 @@ def validate_sequence(dna_seq: str) -> bool:
             return False
     return True
 
+
 def count_dna_nucleotides(dna_seq: str) -> Dict:
     return dict(Counter(dna_seq))
+
 
 def main():
     sequence = read_sequence().strip()
@@ -32,6 +36,7 @@ def main():
         count_a = int(nucl_counts["A"])
         print(f"{count_a} {count_c} {count_g} {count_t}")
         return f"{count_a} {count_c} {count_g} {count_t}"
+
 
 if __name__ == "__main__":
     main()
