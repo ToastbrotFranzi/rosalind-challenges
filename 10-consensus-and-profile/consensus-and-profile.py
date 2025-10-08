@@ -1,10 +1,11 @@
 from Bio.SeqIO.FastaIO import SimpleFastaParser
 from collections import Counter
+from typing import List
 
 FILEPATH = "rosalind_cons.txt"
 
 
-def read_data(filepath=FILEPATH):
+def read_data(filepath=FILEPATH) -> List:
     with open(filepath) as handle:
         return [seq for _, seq in SimpleFastaParser(handle)]
 
