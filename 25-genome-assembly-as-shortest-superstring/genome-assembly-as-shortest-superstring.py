@@ -1,8 +1,6 @@
 from read_fasta import FASTAReader
 from pathlib import Path
 from typing import List
-from collections import namedtuple
-from itertools import permutations
 
 path = Path("rosalind_long.txt")
 seqs = FASTAReader(path).read_fasta_as_list()
